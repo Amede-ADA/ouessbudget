@@ -33,6 +33,22 @@ Budget mensuel : prévision, dépenses réelles, bilan et réserves. L'applicati
 
 Lancez ensuite OuessBudget depuis son icône, touchez **J'ai déjà un budget sur un autre appareil**, puis indiquez le dépôt privé, le jeton et votre mot de passe. Vous pouvez créer un jeton par appareil : en cas de perte, vous ne révoquez que celui-là.
 
+## Au quotidien
+
+- **Noter une dépense** (bouton +) : montant, dépense, note et date. L'application additionne. Une dépense datée du mois suivant attend l'ouverture de ce mois.
+- **Réglages > Dépenses fixes** : loyer, abonnements… préremplis au début de chaque mois.
+- Un poste change de couleur à partir de 80 % du montant prévu.
+- Après un bilan, l'application propose une sauvegarde si le budget n'est pas synchronisé.
+- Le détail des dépenses notées est gardé pour les 12 derniers mois archivés. Les totaux sont gardés sans limite.
+
+## Postes
+
+Dans **Réglages > Personnaliser les postes**, renommez, ajoutez ou supprimez des postes et leurs dépenses (8 postes au maximum). Le total doit faire 100 %. L'épargne est fixe. Les mois archivés gardent leurs anciens postes. La réserve d'un poste supprimé rejoint l'épargne.
+
+## Devise
+
+Dans **Réglages > Devise**, choisissez l'euro ou le franc CFA (FCFA, sans centimes). Changer de devise ne convertit pas les montants déjà saisis.
+
 ## Règles de calcul
 
 - P = montant prévu, D = total dépensé, R = P − D.
