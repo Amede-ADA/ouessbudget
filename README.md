@@ -31,7 +31,7 @@ Budget mensuel : prévision, dépenses réelles, bilan et réserves. L'applicati
 - **iPhone** : ouvrez l'adresse dans Safari, puis Partager > Sur l'écran d'accueil.
 - **Android** : ouvrez l'adresse dans Chrome, puis menu > Ajouter à l'écran d'accueil.
 
-Lancez ensuite OuessBudget depuis son icône, touchez **J'ai déjà un budget sur un autre appareil**, puis indiquez le dépôt privé, le jeton et votre mot de passe. Vous pouvez créer un jeton par appareil : en cas de perte, vous ne révoquez que celui-là.
+Lancez ensuite OuessBudget depuis son icône, touchez **J'avais déjà un budget**, puis utilisez votre lien de récupération et votre mot de passe. Vous pouvez créer un jeton par appareil : en cas de perte, vous ne révoquez que celui-là.
 
 ## Au quotidien
 
@@ -40,6 +40,15 @@ Lancez ensuite OuessBudget depuis son icône, touchez **J'ai déjà un budget su
 - Un poste change de couleur à partir de 80 % du montant prévu.
 - Après un bilan, l'application propose une sauvegarde si le budget n'est pas synchronisé.
 - Le détail des dépenses notées est gardé pour les 12 derniers mois archivés. Les totaux sont gardés sans limite.
+
+## Ne pas perdre son budget
+
+Le budget est rangé, chiffré, dans le navigateur. Vider les **données de sites** du navigateur ou désinstaller l'application l'efface de l'appareil. Aucune application web ne peut l'empêcher. Gardez donc au moins une copie :
+
+- **Avec un dépôt privé** : *Réglages > Obtenir mon lien de récupération*. Le lien et le mot de passe suffisent pour tout retrouver, sans jeton. Refaites-le après un changement de mot de passe ou de jeton.
+- **Sans dépôt** : *Réglages > Télécharger une sauvegarde chiffrée*. Le fichier et le mot de passe suffisent. Si un dépôt est connecté, le fichier contient aussi son accès, chiffré.
+
+Une seule fenêtre à la fois peut modifier le budget : la dernière déverrouillée prend la main.
 
 ## Postes
 

@@ -108,6 +108,31 @@
     }
     s.fixed = fixed;
   }
+  /* Fusion de deux versions modifiées depuis la même base (deux appareils).
+     Renvoie null si le même réglage a été changé différemment des deux côtés : il faut alors choisir. */
+  function merge(base, L, R) {
+    const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b), clone = x => x === undefined ? x : JSON.parse(JSON.stringify(x));
+    const pick = (b, l, r) => { if (eq(l, r) || eq(r, b)) return l; if (eq(l, b)) return r; throw 0; };
+    const keys = (...o) => new Set(o.flatMap(x => Object.keys(x || {})));
+    const list = n => { // ajouts des deux côtés gardés, suppressions respectées
+      const b = base[n] || [], l = L[n] || [], r = R[n] || [], has = (a, e) => a.some(x => x.id === e.id);
+      return [...l.filter(e => !has(b, e) || has(r, e)), ...r.filter(e => !has(l, e) && !has(b, e))];
+    };
+    try {
+      if (!base || L.active !== R.active || (L.currency || 'EUR') !== (R.currency || 'EUR')) return null;
+      const o = {};
+      for (const k of keys(base, L, R)) if (!['draft', 'entries', 'later', 'closed', 'updatedAt'].includes(k)) { const v = pick(base[k], L[k], R[k]); if (v !== undefined) o[k] = v; }
+      o.closed = {}; const c = x => x.closed || {};
+      for (const m of keys(c(base), c(L), c(R))) { const v = pick(c(base)[m], c(L)[m], c(R)[m]); if (v) o.closed[m] = v; }
+      o.entries = list('entries'); o.later = list('later'); o.draft = {};
+      const hand = (s, k) => (s.draft[k] || 0) - noted(s, k); // part écrite à la main, hors dépenses notées
+      for (const k of keys(base.draft, L.draft, R.draft)) { const v = Math.max(0, pick(hand(base, k), hand(L, k), hand(R, k)) + noted(o, k)); if (v) o.draft[k] = v; }
+      const known = new Set(catsOf(o).flatMap(x => x.items.map(i => i[0])));
+      if ([...o.entries, ...o.later].some(e => !known.has(e.k)) || Object.keys(o.draft).some(k => !known.has(k))) return null;
+      o.updatedAt = Math.max(L.updatedAt, R.updatedAt);
+      return clone(o);
+    } catch (e) { if (e === 0) return null; throw e; }
+  }
   const KEEP_ENTRIES = 12; // le détail des achats est gardé pour les 12 derniers mois archivés, les totaux toujours
   const current = s => ({ cats: s.cats, step: stepOf(s), income: s.income, pct: s.pct, policy: s.policy, actual: s.draft });
   function close(state, at) {
@@ -131,6 +156,6 @@
     const v = Math.round(parseFloat(t) * 100);
     return v <= (max || 1e11) && v % (step || 1) === 0 ? v : null;
   }
-  root.Core = { CATS, newState, nextMonth, split, review, apply, ledger, current, close, revise, parse, stepOf, setCurrency, setCats, catsOf, MAX_CATS, addEntry, delEntry, setFixed, monthFor };
+  root.Core = { CATS, newState, nextMonth, split, review, apply, ledger, current, close, revise, parse, stepOf, setCurrency, setCats, catsOf, MAX_CATS, addEntry, delEntry, setFixed, monthFor, merge };
   if (typeof module !== 'undefined') module.exports = root.Core;
 })(typeof self !== 'undefined' ? self : globalThis);
